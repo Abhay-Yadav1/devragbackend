@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.ragcorebackend.mapper.RepositoryMapper">
+
+    <insert id="insertRepository" parameterType="com.example.ragcorebackend.model.RepositoryEntity">
+        INSERT INTO repositories (id, user_id, name, repo_url, status)
+        VALUES (#{id}, #{userId}, #{name}, #{repoUrl}, #{status})
+    </insert>
+
+    <select id="findByUserId" resultType="com.example.ragcorebackend.model.RepositoryEntity">
+        SELECT id, user_id, name, repo_url, status, files_indexed, chunks_indexed,
+               error_message, created_at, updated_at
+        FROM repositories
+        WHERE user_id = #{userId}
+        ORDER BY created_at DESC
+    </select>
+
+    <!-- Multi-tenant ownership filter SQL level par hi enforced hai -->
+    <select id="findByIdAndUserId" resultType="com.example.ragcorebackend.model.RepositoryEntity">
+        SELECT id, user_id, name, repo_url, status, files_indexed, chunks_indexed,
+               error_message, created_at, updated_at
+        FROM repositories
+        WHERE id = #{id} AND user_id = #{userId}
+    </select>
+
+    <update id="updateIngestionStatus">
+        UPDATE repositories
+        SET status = #{status},
+            files_indexed = #{filesIndexed},
+            chunks_indexed = #{chunksIndexed},
+            error_message = #{errorMessage}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteByIdAndUserId">
+        DELETE FROM repositories
+        WHERE id = #{id} AND user_id = #{userId}
+    </delete>
+
+</mapper>

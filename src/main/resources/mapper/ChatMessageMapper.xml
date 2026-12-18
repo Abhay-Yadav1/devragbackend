@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.ragcorebackend.mapper.ChatMessageMapper">
+
+    <insert id="insertMessage" parameterType="com.example.ragcorebackend.model.ChatMessageEntity"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO chat_messages (repo_id, user_id, question, answer, sources_json, cached)
+        VALUES (#{repoId}, #{userId}, #{question}, #{answer}, #{sourcesJson}, #{cached})
+    </insert>
+
+    <select id="findByRepoIdAndUserId" resultType="com.example.ragcorebackend.model.ChatMessageEntity">
+        SELECT id, repo_id, user_id, question, answer, sources_json, cached, created_at
+        FROM chat_messages
+        WHERE repo_id = #{repoId} AND user_id = #{userId}
+        ORDER BY created_at ASC, id ASC
+    </select>
+
+</mapper>
